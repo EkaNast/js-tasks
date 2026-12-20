@@ -1,0 +1,97 @@
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./filters.css" />
+    <script src="./filters.js" defer></script>
+    <title>10.Filters</title>
+  </head>
+
+  <body>
+    <main class="catalog">
+      <div class="catalog__header">
+      <h1>Каталог</h1>
+      <div class="catalog__action">
+      <button id="grid-view" type="button">
+          Сетка
+      </button>
+      <button id="list" type="button">
+          Список
+      </button>
+      </div>
+      </div>
+      <p class="catalog__status" id="products-status" role="status">
+        Загружено N из total товаров
+      </p>
+     <div class="catalog__content">
+      
+      <section class="filters">
+        <div class="filters__group">
+        <label for="filters-search">Поиск</label>
+        <input
+          placeholder="Поиск по названию"
+          id="filters-search"
+          name="q"
+          type="search"
+        />
+        </div>
+        <div class="filters__group">
+        <label for="choice-category">Категория</label>
+        <select name="category" id="choice-category">
+          <option value="all">Все категории</option>
+        </select>
+        </div>
+        <div class="filters__group">
+        <label for="price">Цена до</label>
+        <input
+          id="price"
+          name="maxPrice"
+          type="number"
+          min="0"
+          step="any"
+        />
+        </div>
+        <p id="price-error"></p>
+        <button id="reset-button" type="button">
+          Сбросить
+        </button>
+      </section>
+
+      <section class="results">
+        <p class="results__count">
+          Найдено:
+          <span id="results-count">0</span>
+        </p>
+
+        <label for="order">Порядок</label>
+        <select name="sort" id="order">
+          <option value="price-asc">Цена ↑</option>
+          <option value="price-desc">Цена ↓</option>
+          <option value="title-asc">Название А–Я</option>
+        </select>
+        <div class="results__list"></div>
+      </section>
+      </div>
+      <p class="results__loading" id="loading-message" role="status">
+        Загружаем каталог…
+      </p>
+
+      <div class="results__error" id="error-message" hidden>
+        <p>Не удалось загрузить</p>
+        <button id="repeat-button" type="button">
+          Повторить
+        </button>
+      </div>
+
+      <div class="results__empty" id="empty-message" hidden>
+        <p>Ничего не найдено</p>
+        <button id="filters-button" type="button">
+          Сбросить фильтры
+        </button>
+      </div>
+       
+    </main>
+  </body>
+</html>

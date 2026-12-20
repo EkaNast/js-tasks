@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./autocomplete.css" />
+    <script src="./autocomplete.js" defer></script>
+
+    <title>08.Autocomplete</title>
+  </head>
+  <body>
+    <main>
+        <h1 class="title-text">Найти товар</h1>
+        <label for="product-search">Введите название товара</label>
+        <input 
+        id="product-search" 
+        name="product"
+        type="text"
+        role="combobox" 
+        aria-expanded="false"
+        aria-controls="products-list" 
+        aria-autocomplete="list">
+        
+        <p id="search-status" role="status">Введите минимум 2 символа</p>
+        <p id="search-error" role="alert"></p>
+        <button id="retry-button" type="button" hidden>Повторить</button>
+        <ul class="products" id="products-list" role="listbox" hidden>
+        </ul>
+    </main>
+  </body>
+</html>

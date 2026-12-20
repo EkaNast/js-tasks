@@ -1,0 +1,20 @@
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.tabs button {
+    border-radius: 3px;
+    border: 1px solid #D1D5DB;
+    padding: 5px;
+    background-color: #F3F4F6;
+    color: #374151;
+
+    &:focus-visible {
+        outline: 1px solid red;
+    }
+}
+.tabs button.is-active {
+    border: 2px solid #2563EB ;
+    background-color: #DBEAFE;
+}

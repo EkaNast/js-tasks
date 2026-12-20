@@ -1,0 +1,38 @@
+.faq {
+max-width: 720px;
+margin: 0 auto;
+width: 100%;
+}
+
+summary {
+padding: 16px 0;
+display: flex;
+justify-content: space-between;
+cursor: pointer;
+align-items: center;   
+}
+
+details {
+border-bottom:  1px solid gray;
+}
+
+summary span:last-child{
+font-size: 0;
+}
+
+summary span:first-child {
+min-width: 0;
+}
+
+
+details summary span:last-child::after{
+content:'+';
+font-size: 20px;
+}
+
+details[open] summary span:last-child::after{
+content:'-';
+font-size: 20px;
+}
+
+

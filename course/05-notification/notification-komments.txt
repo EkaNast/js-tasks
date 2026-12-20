@@ -1,0 +1,181 @@
+
+const panelBtn = document.querySelector(
+  '[aria-controls="notification-panel"]'
+);
+const panel = document.getElementById("notification-panel");
+
+// Закрываем панель по клавише Escape.
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !panel.hidden) {
+    panel.hidden = true;
+
+    // Возвращаем фокус на кнопку открытия панели.
+    panelBtn.focus();
+
+    // Обновляем состояние кнопки для скринридеров.
+    panelBtn.setAttribute("aria-expanded", "false");
+  }
+});
+
+// Открываем и закрываем панель, а также закрываем её
+// при клике за пределами панели и кнопки.
+document.addEventListener("click", (event) => {
+  // Проверяем, нажали ли на кнопку уведомлений.
+  if (panelBtn.contains(event.target)) {
+    if (panel.hidden === false) {
+      // Если панель открыта, закрываем её.
+      panel.hidden = true;
+      panelBtn.setAttribute("aria-expanded", "false");
+    } else {
+      // Если панель закрыта, открываем её.
+      panel.hidden = false;
+      panelBtn.setAttribute("aria-expanded", "true");
+
+      // При открытии показываем галочки у уведомлений,
+      // которые уже прочитаны.
+      notifications.forEach((notification) => {
+        markReadInUI(notification);
+      });
+    }
+  } else if (!panel.contains(event.target)) {
+    // Если кликнули вне панели и кнопки,
+    // закрываем панель.
+    panel.hidden = true;
+    panelBtn.setAttribute("aria-expanded", "false");
+  }
+});
+
+// Массив объектов — хранилище состояния уведомлений.
+// read: false означает, что уведомление не прочитано.
+// read: true означает, что уведомление прочитано.
+const notifications = [
+  {
+    id: "n1",
+    title: "Сборка завершена",
+    time: "2 минуты назад",
+    read: false,
+  },
+  {
+    id: "n2",
+    title: "Вас упомянули",
+    time: "10 минут назад",
+    read: false,
+  },
+  {
+    id: "n3",
+    title: "Публикация успешна",
+    time: "час назад",
+    read: true,
+  },
+];
+
+// Считаем непрочитанные уведомления
+// и выводим их количество в счётчик.
+function updateUnreadCount() {
+  const unreadCount = notifications.filter((notification) => {
+    return notification.read === false;
+  }).length;
+
+  // Находим элемент со счётчиком.
+  const notificationCount = document.querySelector("span");
+
+  notificationCount.textContent = unreadCount;
+}
+
+// Помечаем одно уведомление как прочитанное
+// и обновляем его отображение.
+function checkNotificationStatus(notification) {
+  notification.read = true;
+
+  // После изменения состояния обновляем счётчик.
+  updateUnreadCount();
+
+  // Находим HTML-элемент по идентификатору уведомления.
+  const liElement = document.querySelector(
+    `li[data-id="${notification.id}"]`
+  );
+
+  if (liElement) {
+    const buttonElement = liElement.querySelector("button");
+    const currentText = buttonElement.textContent;
+
+    // Добавляем галочку, только если её ещё нет.
+    if (!buttonElement.textContent.startsWith("✓")) {
+      buttonElement.textContent = "✓" + currentText;
+    }
+  }
+}
+
+// Находим список уведомлений.
+const listNotifications = document.querySelector("ul");
+
+// Используем делегирование событий:
+// один обработчик обслуживает клики по всему списку.
+listNotifications.addEventListener("click", (event) => {
+  // Находим ближайший элемент li от места клика.
+  const singleNotification = event.target.closest("li");
+
+  if (singleNotification) {
+    // Получаем id уведомления из data-id.
+    const receivedID = singleNotification.dataset.id;
+
+    // Находим соответствующий объект в массиве.
+    const foundNotification = notifications.find((notification) => {
+      return notification.id === receivedID;
+    });
+
+    // Если объект найден, помечаем его прочитанным.
+    if (foundNotification) {
+      checkNotificationStatus(foundNotification);
+    }
+  }
+});
+
+// Отображаем галочку у уведомления,
+// если в массиве оно уже помечено как прочитанное.
+function markReadInUI(notification) {
+  if (notification.read === true) {
+    const liElement = document.querySelector(
+      `li[data-id="${notification.id}"]`
+    );
+
+    if (liElement) {
+      const buttonElement = liElement.querySelector("button");
+
+      // Не допускаем повторного добавления галочки.
+      if (!buttonElement.textContent.startsWith("✓")) {
+        buttonElement.textContent = "✓" + buttonElement.textContent;
+      }
+    }
+  }
+}
+
+// Помечаем все уведомления как прочитанные
+// и пересчитываем счётчик.
+function markAllAsRead() {
+  notifications.forEach((notification) => {
+    if (notification.read === false) {
+      notification.read = true;
+    }
+  });
+
+  updateUnreadCount();
+}
+
+// Находим кнопку «Прочитать все».
+const allRead = document.getElementById("all-read");
+
+// Обработчик клика по кнопке.
+// Выносим последовательность действий в отдельную функцию.
+allRead.addEventListener("click", handleMarkAllRead);
+
+// Обрабатываем нажатие «Прочитать все».
+function handleMarkAllRead() {
+  // Сначала обновляем состояние всех уведомлений.
+  markAllAsRead();
+
+  // Затем обновляем их отображение — добавляем галочки.
+  notifications.forEach((notification) => {
+    markReadInUI(notification);
+  });
+}

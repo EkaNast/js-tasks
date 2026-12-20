@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./notification.css" />
+    <script src="./notification.js" defer></script>
+
+    <title>05. Выпадающая панель</title>
+  </head>
+
+  <body>
+    <main>
+      <header>
+        <h1>Панель приложения</h1>
+
+        <div class="notification">
+          <button
+            aria-controls="notification-panel"
+            aria-expanded="false"
+            type="button"
+          >
+            <img src="./колокольчик.png" alt="" />
+            <span>2</span>
+          </button>
+
+          <div id="notification-panel" hidden>
+            <h2>Уведомления</h2>
+
+            <ul>
+              <li data-id="n1">
+                <button type="button">
+                  Сборка завершена — 2 минуты назад
+                </button>
+              </li>
+              <li data-id="n2">
+                <button type="button">
+                  Вас упомянули — 10 минут назад
+                </button>
+              </li>
+              <li data-id="n3">
+                <button type="button">
+                  Публикация успешна — час назад
+                </button>
+              </li>
+            </ul>
+
+            <button id="all-read" type="button">Прочитать все</button>
+          </div>
+        </div>
+      </header>
+    </main>
+  </body>
+</html>

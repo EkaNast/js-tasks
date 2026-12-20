@@ -1,0 +1,38 @@
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+dialog {
+  width: min(90%, 420px);
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: auto;
+  padding: 24px;
+  border: none;
+  border-radius: 12px;
+}
+
+.dialog__button {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+.dialog__button--danger {
+background-color: crimson;
+color: azure;
+}
+.dialog__button--cancel {
+background-color: lightgray;
+color: #333;
+}
+
+.dialog__button--danger:hover {
+background-color: firebrick;
+}
+.dialog__button--cancel:hover {
+background-color: silver;
+}
+
+.dialog__button:focus-visible {
+box-shadow: 0 0 0 3px rgb(0 0 0 / 0.4);
+}

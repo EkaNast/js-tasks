@@ -1,0 +1,20 @@
+img {
+    width: 20px;
+    height: 20px;
+}
+#notification-panel {
+    width: 360px;
+    position: absolute;
+    right: calc(100% - 48px);
+    z-index: 1;
+    background: palegoldenrod;
+    
+}
+.notification {
+  position: relative;
+}
+
+header {
+    display: flex;
+    justify-content:space-between;
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./accordion.css" />
+    <title>04. Аккордеон.Версия 1</title>
+  </head>
+
+  <body>
+    <main>
+      <div class="faq">
+        <details name="faq" open>
+          <summary>
+            <span>Как начать обучение?</span>
+            <span aria-hidden="true">+</span>
+          </summary>
+
+          <p>
+            Прочитайте теорию и выполните первое практическое задание.
+          </p>
+        </details>
+
+        <details name="faq">
+          <summary>
+            <span>Нужно ли знать React?</span>
+            <span aria-hidden="true">+</span>
+          </summary>
+
+          <ul>
+            <li>Да</li>
+            <li>Конечно</li>
+            <li>Обязательно</li>
+          </ul>
+        </details>
+
+        <details name="faq">
+          <summary>
+            <span>Как проверить решение?</span>
+            <span aria-hidden="true">+</span>
+          </summary>
+
+          <p>Пишите тесты</p>
+          <a href="https://habr.com/ru/articles/975252/">
+            Frontend-тестирование
+          </a>
+        </details>
+      </div>
+    </main>
+  </body>
+</html>
