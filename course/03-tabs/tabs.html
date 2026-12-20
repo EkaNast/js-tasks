@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./tabs.css" />
+    <title>03. Вкладки настроек</title>
+    <script src="./tabs.js" defer></script>
+  </head>
+
+  <body>
+    <main>
+        <h1>Настройки</h1>
+        <div class="tabs" role="tablist">
+          <button class="is-active" role="tab" aria-selected="true" aria-controls="general-panel" tabindex="0" data-tab="general">Общее</button>
+          <button role="tab" aria-selected="false" aria-controls="security-panel" tabindex="-1" data-tab="security">Безопасность</button>
+          <button role="tab" aria-selected="false" aria-controls="payment-panel" tabindex="-1" data-tab="payment">Оплата</button>
+        </div>
+        <section role="tabpanel" id="general-panel" aria-labelledby="general-heading">
+        <h2 id="general-heading">Oбщее</h2>
+        <p>Имя: Анна</p>
+        <p>Язык интерфейса: Русский</p>
+        <button>Редактировать профиль</button>
+        </section>
+
+        <section role="tabpanel" id="security-panel" aria-labelledby="security-heading" hidden>
+        <h2 id="security-heading">Безопасность</h2>
+        <p>Смените пароль в пару кликов</p>
+        <button>Изменить пароль</button>
+        </section>
+
+
+        <section role="tabpanel" id="payment-panel" aria-labelledby="payment-heading" hidden>
+        <h2 id="payment-heading">Оплата</h2>
+        <p>Посмотреть последние платежи</p>
+        <button>Добавить способ оплаты</button>
+        </section>
+
+    </main>
+  </body>
+</html>

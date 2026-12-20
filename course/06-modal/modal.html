@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./modal.css" />
+    <script src="./modal.js" defer></script>
+
+    <title>06. Модальное окно</title>
+  </head>
+  <body>
+    <main>
+      <h1 class="my-projects" tabindex="-1">Мои проекты</h1>
+      <ul class="projects">
+        <li class="projects__item" data-id="project-1">
+          <span class="projects__name">Учебный каталог</span>
+            <button class="projects__delete" type="button">Удалить</button>
+        </li>
+
+        <li class="projects__item" data-id="project-2">
+          <span class="projects__name">Мой первый сайт</span>
+            <button  class="projects__delete" type="button">Удалить</button>
+        </li>
+      </ul>
+        <dialog class="dialog" aria-labelledby="id-title">
+            <h2 id="id-title">Удалить проект?</h2>
+            <p id="selected-project">
+                «<span id="project-name">Учебный каталог</span>» исчезнет из списка на этой странице.</p>
+            <button class="dialog__button dialog__button--cancel" id="cancel-delete" type="button">Отмена</button>
+            <button class="dialog__button dialog__button--danger" id="confirm-delete" type="button">Удалить</button>
+        </dialog>
+      
+    </main>
+  </body>
+</html>

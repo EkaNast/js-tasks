@@ -1,0 +1,640 @@
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./dashboard.css" />
+    <script src="./dashboard.js" defer></script>
+
+    <title>12. Dashboard</title>
+  </head>
+
+  <body>
+    <!-- Шапка дашборда -->
+    <header class="dashboard-header">
+      <h1 class="dashboard-header__title">Учебный кабинет</h1>
+
+      <div class="dashboard-header__actions">
+        <!-- Уведомления -->
+        <div class="notification">
+          <button
+            class="dashboard-header__notifications"
+            type="button"
+            aria-controls="notification-panel"
+            aria-expanded="false"
+          >
+            <img
+              class="dashboard-header__icon"
+              src="./колокольчик.png"
+              alt="Уведомления"
+            />
+            <span class="dashboard-header__count">2</span>
+          </button>
+
+          <div id="notification-panel" hidden>
+            <h2>Уведомления</h2>
+
+            <ul>
+              <li data-id="n1">
+                <button type="button">
+                  Сборка завершена — 2 минуты назад
+                </button>
+              </li>
+
+              <li data-id="n2">
+                <button type="button">
+                  Вас упомянули — 10 минут назад
+                </button>
+              </li>
+            </ul>
+
+            <button id="all-read" type="button">
+              Прочитать все
+            </button>
+          </div>
+        </div>
+
+        <!-- Профиль -->
+        <button
+          class="dashboard-header__profile"
+          type="button"
+          id="profile"
+        >
+          Профиль
+        </button>
+      </div>
+    </header>
+
+    <!-- Основная область -->
+    <div class="dashboard-layout">
+      <!-- Боковая навигация -->
+      <aside class="sidebar">
+        <nav class="sidebar__nav" aria-label="Основная навигация">
+          <ul class="sidebar__list">
+            <li class="sidebar__item">
+              <a class="sidebar__link" href="#overview">Обзор</a>
+            </li>
+
+            <li class="sidebar__item">
+              <a class="sidebar__link" href="#catalog">Каталог</a>
+            </li>
+
+            <li class="sidebar__item">
+              <a class="sidebar__link" href="#users">Пользователи</a>
+            </li>
+
+            <li class="sidebar__item">
+              <a class="sidebar__link" href="#help">Помощь</a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Основное содержимое -->
+      <main class="dashboard-main">
+        <h2 class="dashboard-main__title">Обзор</h2>
+
+        <!-- Метрики -->
+        <div class="dashboard-metrics">
+          <p class="dashboard-metrics__item">
+            Товаров:
+            <span id="products-metric">0 / 0</span>
+          </p>
+
+          <p class="dashboard-metrics__item">
+            Пользователей:
+            <span id="users-metric">0 / 0</span>
+          </p>
+        </div>
+
+        <!-- Поиск товара с подсказками -->
+        <div class="dashboard-search">
+          <label class="dashboard-search__label" for="product-search">
+            Поиск товара
+          </label>
+
+          <input
+            class="dashboard-search__input"
+            id="product-search"
+            name="product"
+            type="text"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="products-list"
+            aria-autocomplete="list"
+            aria-activedescendant=""
+            placeholder="Введите название товара"
+            autocomplete="off"
+          />
+
+          <p id="search-status" role="status">
+            Введите минимум 2 символа
+          </p>
+
+          <p id="search-error" role="alert"></p>
+
+          <button id="retry-button" type="button" hidden>
+            Повторить
+          </button>
+
+          <ul
+            class="dashboard-search__list"
+            id="products-list"
+            role="listbox"
+            hidden
+          ></ul>
+        </div>
+
+        <!-- Вкладки -->
+        <div
+          class="dashboard-tabs"
+          role="tablist"
+          aria-label="Разделы кабинета"
+        >
+          <button
+            class="dashboard-tabs__button"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="overview"
+            tabindex="0"
+            id="tab-overview"
+          >
+            Обзор
+          </button>
+
+          <button
+            class="dashboard-tabs__button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="catalog"
+            tabindex="-1"
+            id="tab-catalog"
+          >
+            Каталог
+          </button>
+
+          <button
+            class="dashboard-tabs__button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="users"
+            tabindex="-1"
+            id="tab-users"
+          >
+            Пользователи
+          </button>
+        </div>
+
+        <!-- Панель обзора -->
+        <section
+          class="dashboard-content"
+          id="overview"
+          role="tabpanel"
+          aria-labelledby="tab-overview"
+          tabindex="0"
+        >
+          <!-- Карточка профиля -->
+          <article class="profile-card">
+            <div class="profile-card__container">
+              <div class="profile-card__photo">
+                <img src="./photo.svg" alt="Фото профиля" />
+              </div>
+
+              <div class="profile-card__about">
+                <h3 id="profile-name">
+                  Огурцова Анастасия Вячеславовна
+                </h3>
+
+                <p class="profile-card__position" id="profile-position">
+                  Frontend-разработчик
+                </p>
+
+                <p id="profile-location">Новосибирск</p>
+
+                <p id="profile-availability">
+                  Открыта к предложениям
+                </p>
+              </div>
+            </div>
+
+            <p id="profile-description">
+              Создаю удобные интерфейсы для людей.
+            </p>
+
+            <ul id="profile-skills">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+
+            <a
+              class="profile-card__link"
+              id="profile-github"
+              href="https://github.com/EkaNast"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Посмотреть проекты на GitHub
+            </a>
+
+            <button id="edit-profile" type="button">
+              Редактировать профиль
+            </button>
+          </article>
+
+          <!-- Форма редактирования профиля -->
+          <form class="profile-form" id="profile-form" hidden>
+            <h3>Редактирование профиля</h3>
+
+            <div class="profile-form__field">
+              <label for="edit-name">ФИО</label>
+              <input
+                id="edit-name"
+                name="name"
+                type="text"
+                required
+                minlength="2"
+                autocomplete="name"
+              />
+              <p id="edit-name-error" class="form-error"></p>
+            </div>
+
+            <div class="profile-form__field">
+              <label for="edit-position">Должность</label>
+              <input
+                id="edit-position"
+                name="position"
+                type="text"
+                required
+                minlength="2"
+              />
+              <p id="edit-position-error" class="form-error"></p>
+            </div>
+
+            <div class="profile-form__field">
+              <label for="edit-location">Город</label>
+              <input
+                id="edit-location"
+                name="location"
+                type="text"
+                required
+                minlength="2"
+              />
+              <p id="edit-location-error" class="form-error"></p>
+            </div>
+
+            <div class="profile-form__field">
+              <label for="edit-availability">Статус</label>
+              <select id="edit-availability" name="availability">
+                <option value="Открыта к предложениям">
+                  Открыта к предложениям
+                </option>
+                <option value="Не ищу работу">
+                  Не ищу работу
+                </option>
+                <option value="Рассматриваю предложения">
+                  Рассматриваю предложения
+                </option>
+              </select>
+            </div>
+
+            <div class="profile-form__field">
+              <label for="edit-description">О себе</label>
+              <textarea
+                id="edit-description"
+                name="description"
+                rows="3"
+                maxlength="300"
+              ></textarea>
+            </div>
+
+            <div class="profile-form__field">
+              <label for="edit-skills">
+                Навыки (через запятую)
+              </label>
+              <input
+                id="edit-skills"
+                name="skills"
+                type="text"
+                placeholder="HTML, CSS, JavaScript"
+              />
+            </div>
+
+            <div class="profile-form__field">
+              <label for="edit-github">GitHub</label>
+              <input
+                id="edit-github"
+                name="github"
+                type="url"
+                placeholder="https://github.com/username"
+              />
+            </div>
+
+            <div class="profile-form__actions">
+              <button type="submit">Сохранить</button>
+              <button id="cancel-profile" type="button">
+                Отмена
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Панель каталога -->
+        <section
+          class="dashboard-content"
+          id="catalog"
+          role="tabpanel"
+          aria-labelledby="tab-catalog"
+          tabindex="0"
+          hidden
+        >
+          <div class="catalog__header">
+            <h3 class="catalog__title">Каталог</h3>
+
+            <div class="catalog__action">
+              <button
+                id="grid-view"
+                type="button"
+                aria-pressed="true"
+              >
+                Сетка
+              </button>
+
+              <button
+                id="list"
+                type="button"
+                aria-pressed="false"
+              >
+                Список
+              </button>
+
+              <button id="restore-hidden" type="button">
+                Восстановить скрытые
+              </button>
+            </div>
+          </div>
+
+          <p class="catalog__status" id="products-status" role="status">
+            Загружено 0 из 0 товаров
+          </p>
+
+          <div class="catalog__content">
+            <!-- Фильтры -->
+            <section class="filters">
+              <div class="filters__group">
+                <label for="filters-search">Поиск</label>
+
+                <input
+                  placeholder="Поиск по названию"
+                  id="filters-search"
+                  name="q"
+                  type="search"
+                />
+              </div>
+
+              <div class="filters__group">
+                <label for="choice-category">Категория</label>
+
+                <select name="category" id="choice-category">
+                  <option value="">Все категории</option>
+                </select>
+              </div>
+
+              <div class="filters__group">
+                <label for="price">Цена до</label>
+
+                <input
+                  id="price"
+                  name="maxPrice"
+                  type="number"
+                  min="0"
+                  step="any"
+                />
+              </div>
+
+              <p id="price-error" role="alert"></p>
+
+              <button id="reset-button" type="button">
+                Сбросить
+              </button>
+            </section>
+
+            <!-- Результаты каталога -->
+            <section class="results">
+              <p class="results__count" role="status">
+                Найдено:
+                <span id="results-count">0</span>
+              </p>
+
+              <label for="order">Порядок</label>
+
+              <select name="sort" id="order">
+                <option value="price-asc">Цена ↑</option>
+                <option value="price-desc">Цена ↓</option>
+                <option value="title-asc">Название А–Я</option>
+              </select>
+
+              <div class="results__list results__list--grid"></div>
+
+              <!-- Загрузка -->
+              <p
+                class="results__loading"
+                id="loading-message"
+                role="status"
+              >
+                Загружаем каталог…
+              </p>
+
+              <!-- Ошибка -->
+              <div class="results__error" id="error-message" hidden>
+                <p>Не удалось загрузить каталог.</p>
+
+                <button id="repeat-button" type="button">
+                  Повторить
+                </button>
+              </div>
+
+              <!-- Пустой результат -->
+              <div class="results__empty" id="empty-message" hidden>
+                <p id="empty-message-text">Ничего не найдено.</p>
+
+                <button id="filters-button" type="button">
+                  Сбросить фильтры
+                </button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- Панель пользователей -->
+        <section
+          class="dashboard-content"
+          id="users"
+          role="tabpanel"
+          aria-labelledby="tab-users"
+          tabindex="0"
+          hidden
+        >
+          <div class="users">
+            <div class="users__header">
+              <button id="update" type="button">
+                Обновить
+              </button>
+            </div>
+
+            <p id="users-status" role="status">
+              Загружено 0 из 0 пользователей
+            </p>
+
+            <p id="users-results-status" role="status"></p>
+
+            <p id="users-loading" role="status" hidden>
+              Загружаем пользователей…
+            </p>
+
+            <div id="users-error" hidden>
+              <p>Не удалось загрузить пользователей.</p>
+
+              <button id="users-retry" type="button">
+                Повторить
+              </button>
+            </div>
+
+            <p id="users-empty" hidden>
+              Пользователи не найдены.
+            </p>
+
+            <!-- Поиск пользователей -->
+            <div class="users__search">
+              <label for="users-search">Поиск</label>
+
+              <input
+                id="users-search"
+                name="usersQ"
+                type="search"
+                placeholder="Поиск по имени и email"
+              />
+            </div>
+
+            <!-- Таблица пользователей -->
+            <div
+              class="table-container"
+              role="region"
+              tabindex="0"
+              aria-label="Таблица пользователей"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" id="sort-name">
+                        Имя
+                        <span id="name-asc" aria-hidden="true">↑</span>
+                        <span id="name-desc" aria-hidden="true" hidden>
+                          ↓
+                        </span>
+                      </button>
+                    </th>
+
+                    <th scope="col">Email</th>
+
+                    <th scope="col">Роль</th>
+
+                    <th scope="col" aria-sort="none">
+                      <button type="button" id="sort-age">
+                        Возраст
+                        <span id="age-asc" aria-hidden="true" hidden>
+                          ↑
+                        </span>
+                        <span id="age-desc" aria-hidden="true" hidden>
+                          ↓
+                        </span>
+                      </button>
+                    </th>
+                  </tr>
+                </thead>
+
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <!-- Пагинация -->
+            <div class="pagination">
+              <button type="button" id="prev-page" disabled>
+                Назад
+              </button>
+
+              <span id="page-info">Страница 1</span>
+
+              <button type="button" id="next-page">
+                Вперёд
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq" id="help" aria-label="FAQ">
+          <p class="faq__label">FAQ:</p>
+
+          <details name="faq">
+            <summary>
+              <span>Как пользоваться?</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+
+            <p>
+              Интерфейс создан понятным и удобным для пользователей.
+            </p>
+          </details>
+        </section>
+      </main>
+    </div>
+
+    <!-- Диалог подтверждения скрытия товара -->
+    <dialog
+      class="dialog"
+      aria-labelledby="dialog-title"
+      aria-describedby="dialog-description"
+    >
+      <h2 id="dialog-title">Скрыть товар?</h2>
+
+      <p id="dialog-description">
+        Товар «<span id="product-name"></span>»
+        будет скрыт только в этом учебном интерфейсе.
+        Данные API не изменяются.
+      </p>
+
+      <button
+        class="dialog__button dialog__button--cancel"
+        id="cancel-hide"
+        type="button"
+      >
+        Отмена
+      </button>
+
+      <button
+        class="dialog__button dialog__button--danger"
+        id="confirm-hide"
+        type="button"
+      >
+        Скрыть
+      </button>
+    </dialog>
+
+    <!-- Контейнер уведомлений -->
+    <div class="toast-container"></div>
+
+    <div
+      class="toast-status"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+  </body>
+</html>

@@ -1,0 +1,1138 @@
+/* ========================================
+   Основные цветовые переменные
+   ======================================== */
+
+/* Цвета светлой темы */
+:root {
+  --color-page: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-text: #20242a;
+  --color-text-muted: #5b6470;
+  --color-link: #075dcc;
+}
+
+/* Дополнительные переменные интерфейса */
+:root {
+  --color-border: #dce1e7;
+  --color-sidebar: #eef2f6;
+  --color-hover: #e1eaf5;
+  --color-focus: #075dcc;
+  --font-family: Arial, sans-serif;
+}
+
+/* Учитываем padding и border внутри размеров элементов */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Общие стили страницы */
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  padding: 20px;
+  background-color: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  line-height: 1.5;
+}
+
+/* ========================================
+   Общие стили элементов управления
+   ======================================== */
+
+/* Единый стиль кнопок */
+button {
+  max-width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-sidebar);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Наведение на кнопки */
+button:hover:not(:disabled) {
+  background-color: var(--color-hover);
+}
+
+/* Фокус кнопок с клавиатуры */
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Неактивные кнопки */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Общий стиль полей ввода и списков */
+input,
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-family);
+}
+
+/* Фокус полей */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Скрытые элементы */
+[hidden] {
+  display: none !important;
+}
+
+/* ========================================
+   Карточка профиля — задание №01
+   ======================================== */
+
+/* Основной контейнер карточки */
+.profile-card {
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+/* Контейнер фотографии и информации */
+.profile-card__container {
+  display: flex;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Контейнер фотографии */
+.profile-card__photo {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+}
+
+/* Изображение */
+.profile-card__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Информация о пользователе */
+.profile-card__about {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Должность пользователя */
+.profile-card__position {
+  color: var(--color-text-muted);
+}
+
+/* Убираем внешние отступы */
+.profile-card__about h3,
+.profile-card__about p {
+  margin: 0;
+}
+
+/* Список навыков */
+.profile-card ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ссылка на проекты */
+.profile-card__link {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--color-link);
+  overflow-wrap: anywhere;
+}
+
+/* Наведение на ссылку */
+.profile-card__link:hover {
+  opacity: 0.7;
+}
+
+/* Фокус ссылки */
+.profile-card__link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   Переключение темы — задание №01
+   ======================================== */
+
+/* Кнопка переключения темы */
+.theme-toggle {
+  background-color: var(--color-surface);
+}
+
+/* Цветовые переменные тёмной темы */
+[data-theme="dark"] {
+  --color-page: #171a1f;
+  --color-surface: #242830;
+  --color-text: #f1f3f5;
+  --color-text-muted: #b0b8c4;
+  --color-link: #8ab4ff;
+
+  --color-border: #414854;
+  --color-sidebar: #20252d;
+  --color-hover: #303b4b;
+  --color-focus: #8ab4ff;
+}
+
+/* ========================================
+   Шапка Dashboard
+   ======================================== */
+
+/* Верхняя панель */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 20px;
+  margin-bottom: 24px;
+}
+
+/* Заголовок */
+.dashboard-header__title {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Контейнер действий */
+.dashboard-header__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Иконка уведомлений */
+.dashboard-header__icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Кнопка уведомлений */
+.dashboard-header__notifications {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ========================================
+   Панель уведомлений — задание №05
+   ======================================== */
+
+/* Контейнер кнопки и панели */
+.notification {
+  position: relative;
+}
+
+/* Выпадающая панель */
+#notification-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(70vh, 480px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Заголовок панели */
+#notification-panel h2 {
+  margin-top: 0;
+}
+
+/* Список уведомлений */
+#notification-panel ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Кнопки уведомлений */
+#notification-panel li button {
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Основная структура Dashboard
+   ======================================== */
+
+/* Боковая панель и основная область */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* Общие стили областей */
+.sidebar,
+.dashboard-main {
+  min-width: 0;
+  padding: 20px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+/* Основное содержимое */
+.dashboard-main {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+}
+
+/* Заголовок основного содержимого */
+.dashboard-main__title {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Боковая навигация
+   ======================================== */
+
+/* Контейнер навигации */
+.sidebar__nav {
+  width: 100%;
+}
+
+/* Список навигации */
+.sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ссылки навигации */
+.sidebar__link {
+  display: block;
+  padding: 10px 12px;
+  color: var(--color-text-muted);
+  background-color: var(--color-sidebar);
+  border-radius: 8px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Наведение на ссылки */
+.sidebar__link:hover {
+  background-color: var(--color-hover);
+  color: var(--color-text);
+}
+
+/* Фокус ссылок */
+.sidebar__link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   Метрики Dashboard
+   ======================================== */
+
+/* Контейнер метрик */
+.dashboard-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Карточка метрики */
+.dashboard-metrics__item {
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-sidebar);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Поиск товара с подсказками
+   ======================================== */
+
+/* Контейнер поиска */
+.dashboard-search {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 600px;
+  min-width: 0;
+}
+
+/* Подпись поиска */
+.dashboard-search__label {
+  color: var(--color-text);
+}
+
+/* Поле поиска */
+.dashboard-search__input {
+  width: 100%;
+}
+
+/* Статус, ошибка, кнопка и список */
+#search-status,
+#search-error,
+#retry-button,
+.dashboard-search__list {
+  grid-column: 1 / -1;
+}
+
+/* Сообщения поиска */
+#search-status,
+#search-error {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* Список подсказок */
+.dashboard-search__list {
+  min-width: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+}
+
+/* Элементы подсказок */
+.dashboard-search__list li {
+  padding: 10px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+/* Наведение на подсказки */
+.dashboard-search__list li:hover,
+.dashboard-search__list [aria-selected="true"] {
+  background-color: var(--color-hover);
+  cursor: pointer;
+}
+
+/* ========================================
+   Вкладки Dashboard
+   ======================================== */
+
+/* Контейнер вкладок */
+.dashboard-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Активная вкладка */
+.dashboard-tabs__button[aria-selected="true"] {
+  background-color: var(--color-hover);
+  border-color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+/* Панели содержимого */
+.dashboard-content {
+  min-width: 0;
+  width: 100%;
+}
+
+/* ========================================
+   Каталог
+   ======================================== */
+
+/* Шапка каталога */
+.catalog__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  min-width: 0;
+}
+
+/* Заголовок каталога */
+.catalog__title {
+  margin: 0;
+}
+
+/* Кнопки переключения вида */
+.catalog__action {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Статус каталога */
+.catalog__status {
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Основная сетка каталога */
+.catalog__content {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 1.5fr);
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Фильтры и результаты */
+.filters,
+.results {
+  min-width: 0;
+  width: 100%;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+}
+
+/* Группы фильтров */
+.filters__group {
+  display: grid;
+  grid-template-columns: minmax(70px, 90px) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+/* Поля фильтров */
+.filters__group input,
+.filters__group select {
+  width: 100%;
+}
+
+/* Ошибка цены */
+#price-error {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* Счётчик результатов */
+.results__count {
+  color: var(--color-text-muted);
+}
+
+/* Сортировка */
+#order {
+  max-width: 100%;
+  margin-left: 8px;
+}
+
+/* Список товаров */
+.results__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  margin-top: 20px;
+}
+
+/* Режим отображения: сетка */
+.results__list--grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Режим отображения: список */
+.results__list--list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Карточки товаров */
+.results__list > * {
+  min-width: 0;
+  max-width: 100%;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
+/*
+  Исправление адаптива карточек:
+  изображения ограничены шириной родительской карточки на всех экранах.
+  Раньше ограничение находилось только внутри media max-width: 700px,
+  поэтому на ширине 750px картинка могла выходить за границы карточки.
+*/
+.results__list img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+/* Не даём длинному тексту расширять карточку */
+.results__list h2,
+.results__list h3,
+.results__list p,
+.results__list a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Состояния каталога */
+.results__loading,
+.results__error,
+.results__empty {
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-sidebar);
+  overflow-wrap: anywhere;
+}
+
+/* Текст состояний */
+.results__loading,
+.results__error p,
+.results__empty p {
+  color: var(--color-text-muted);
+}
+
+/* ========================================
+   Пользователи
+   ======================================== */
+
+/* Контейнер пользователей */
+.users {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Шапка пользователей */
+.users__header {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Поиск пользователей */
+.users__search {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 600px;
+  min-width: 0;
+}
+
+/* Поле поиска пользователей */
+.users__search input {
+  width: 100%;
+}
+
+/* Контейнер таблицы */
+.table-container {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+/* Таблица */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+}
+
+/* Ячейки таблицы */
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+/* Заголовки таблицы */
+th {
+  background-color: var(--color-sidebar);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* Кнопки сортировки */
+th button {
+  padding: 6px 8px;
+  border: none;
+  background-color: transparent;
+  white-space: nowrap;
+}
+
+/* Наведение на строки */
+tbody tr:hover {
+  background-color: var(--color-sidebar);
+}
+
+/* Пагинация */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Информация о странице */
+#page-info {
+  color: var(--color-text-muted);
+}
+
+/* ========================================
+   Диалог подтверждения — задание №06
+   ======================================== */
+
+/* Окно диалога */
+.dialog {
+  width: calc(100% - 32px);
+  max-width: 420px;
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Затемнение фона */
+.dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Заголовок диалога */
+.dialog h2 {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Кнопки диалога */
+.dialog__button {
+  margin-top: 12px;
+}
+
+/* Кнопка подтверждения */
+.dialog__button--danger {
+  background-color: var(--color-sidebar);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+/* Наведение на подтверждение */
+.dialog__button--danger:hover {
+  background-color: var(--color-hover);
+}
+
+/* Кнопка отмены */
+.dialog__button--cancel {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* ========================================
+   Менеджер тостов — задание №07
+   ======================================== */
+
+/* Контейнер уведомлений */
+.toast-container {
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(320px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  pointer-events: none;
+}
+
+/* Общее оформление уведомления */
+.toast {
+  max-width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+
+/* Видимое уведомление */
+.toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Единый серо-белый стиль типов уведомлений */
+.toast[data-type="success"],
+.toast[data-type="error"],
+.toast[data-type="info"] {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Скрытый статус для скринридеров */
+.toast-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========================================
+   FAQ
+   ======================================== */
+
+/* Контейнер FAQ */
+.faq {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+}
+
+/* Заголовок FAQ */
+.faq__label {
+  margin-top: 0;
+  font-weight: 600;
+}
+
+/* Вопрос */
+.faq details {
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+/* Заголовок вопроса */
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+/* Ответ */
+.faq details p {
+  color: var(--color-text-muted);
+}
+
+/* ========================================
+   Адаптация Dashboard
+   ======================================== */
+
+/* Планшеты и небольшие экраны */
+@media screen and (max-width: 900px) {
+  /* Основная структура */
+  .dashboard-layout {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  /* Каталог: фильтры располагаются над результатами */
+  .catalog__content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Немного уменьшаем внутренние отступы каталога */
+  .filters,
+  .results {
+    padding: 16px;
+  }
+}
+
+/* Небольшие экраны и планшеты */
+@media screen and (max-width: 700px) {
+  /* Боковая панель перемещается над основным содержимым */
+  .dashboard-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Навигация располагается горизонтально */
+  .sidebar__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  /* Уменьшаем внутренние отступы */
+  .dashboard-main,
+  .sidebar {
+    padding: 16px;
+  }
+
+  /* Фильтры и результаты */
+  .catalog__content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Не позволяем содержимому карточек расширять сетку */
+  .results__list > * {
+    min-width: 0;
+  }
+
+  /* Ограничиваем размеры изображений товаров */
+  .results__list img {
+    width: 100%;
+    max-width: 100%;
+    height: 180px;
+    object-fit: contain;
+  }
+}
+
+/* Мобильные устройства */
+@media screen and (max-width: 600px) {
+  /* Шапка */
+  .dashboard-header {
+    position: relative;
+    flex-wrap: wrap;
+  }
+
+  .dashboard-header__actions {
+    flex-wrap: wrap;
+  }
+
+  /* Переносим панель уведомлений относительно всей шапки,
+     а не относительно маленького контейнера колокольчика */
+  .notification {
+    position: static;
+  }
+
+  #notification-panel {
+    top: calc(100% + 8px);
+    right: 0;
+  }
+
+  /* Основная структура */
+  .dashboard-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Боковая навигация */
+  .sidebar__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  /* Поиск товара */
+  .dashboard-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Элементы под поиском */
+  #search-status,
+  #search-error,
+  #retry-button,
+  .dashboard-search__list {
+    grid-column: 1;
+  }
+
+  /* Поиск пользователей */
+  .users__search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Группы фильтров */
+  .filters__group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Шапка каталога */
+  .catalog__header {
+    flex-wrap: wrap;
+  }
+
+  /* Кнопки каталога переносятся при нехватке места */
+  .catalog__action {
+    flex-wrap: wrap;
+  }
+
+  /* Вкладки */
+  .dashboard-tabs {
+    gap: 6px;
+  }
+}
+
+/* Адаптация карточки профиля и узких экранов */
+@media screen and (max-width: 400px) {
+  /* Метрики располагаются в одну колонку */
+  .dashboard-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Карточка профиля */
+  .profile-card {
+    padding: 16px;
+  }
+
+  .profile-card__container {
+    flex-direction: column;
+  }
+
+  .profile-card__link {
+    width: 100%;
+  }
+
+  /* Кнопки каталога располагаются вертикально */
+  .catalog__action {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .catalog__action button {
+    width: 100%;
+  }
+
+  /* Уменьшаем внутренние отступы результатов и фильтров */
+  .results,
+  .filters {
+    padding: 12px;
+  }
+}
+
+/* Учитываем настройку уменьшения анимации */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Прочитанное уведомление */
+#notification-panel li.is-read button {
+  opacity: 0.6;
+}
+#notification-panel li.is-read button::after {
+  content: "✓";
+  display: inline-block;
+  margin-left: 10px;
+  color: #16a34a;
+  font-weight: 700;
+}
+/* Активный режим отображения каталога */
+.catalog__action button[aria-pressed="true"] {
+  background-color: var(--color-hover);
+  border-color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+/* Состояния загрузки, ошибки и пустого результата */
+#users-empty,
+#users-error {
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-sidebar);
+  overflow-wrap: anywhere;
+}
+
+
+/* Редактирование учебного профиля */
+.profile-editor {
+  width: 100%;
+  max-width: 560px;
+  margin: 20px auto 0;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+.profile-editor h3 { margin-top: 0; }
+#profile-form { display: grid; gap: 14px; margin-top: 16px; }
+.profile-editor__field { display: grid; gap: 6px; min-width: 0; }
+.profile-editor__field input,
+.profile-editor__field textarea { width: 100%; min-width: 0; max-width: 100%; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); color: var(--color-text); font: inherit; }
+.profile-editor__field textarea { resize: vertical; }
+.profile-editor__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#profile-error { color: #b42318; margin: 0; }
+#users-results-status { color: var(--color-text-muted); }

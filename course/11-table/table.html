@@ -1,0 +1,63 @@
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./table.css" />
+    <script src="./table.js" defer></script>
+    <title>11.Table</title>
+  </head>
+  <body>
+    <h1>Пользователи</h1>
+     <button id="update" type="button">
+          Обновить
+      </button>
+      <p id="users-status" role="status">
+        Загружено N из total 
+      </p>
+        <label for="filters-search">Поиск</label>
+        <input
+          placeholder="Поиск по имени и email"
+          id="filters-search"
+          name="q"
+          type="search"
+        />
+    <div class="table-container" tabindex="0" aria-label="Таблица пользователей">
+    <table>
+     <thead>
+      <tr>
+        <th scope="col" aria-sort="ascending">
+
+        <button type="button" id="sort-name">
+          Имя
+          <span id="name-asc">↑</span>
+          <span id="name-desc" hidden>↓</span>
+        </button>
+
+        </th>
+        <th scope="col">Email</th>
+        <th scope="col">Роль</th>
+        <th scope="col" aria-sort="none">
+
+          <button type="button" id="sort-age">
+            Возраст
+            <span id="age-asc">↑</span>
+            <span id="age-desc" hidden>↓</span>
+          </button>
+
+        </th>
+
+      </tr>
+     </thead>
+     <tbody> 
+     </tbody>
+    </table>
+    </div>  
+     <div class="pagination">
+        <button type="button" id="prev-page" disabled>Назад</button>
+        <span id="page-info">Страница 1 из 10</span>
+        <button type="button" id="next-page">Вперёд</button>
+      </div>
+ </body>
+</html>
